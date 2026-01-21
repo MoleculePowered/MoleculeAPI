@@ -1,0 +1,124 @@
+# -------------------------------
+# IntelliJ IDEA
+# -------------------------------
+.idea/*
+!.idea/codeStyles
+!.idea/inspectionProfiles
+!.idea/dictionaries
+!.idea/icon.png
+
+# IntelliJ workspace-specific files (DO NOT COMMIT)
+.idea/workspace.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/tasks.xml
+.idea/vcs.xml
+.idea/deployment.xml
+.idea/gradle.xml
+.idea/libraries/
+.idea/modules.xml
+.idea/compiler.xml
+.idea/uiDesigner.xml
+.idea/runConfigurations/
+
+# IntelliJ module files
+*.iml
+*.ipr
+*.iws
+
+# -------------------------------
+# Gradle & JVM
+# -------------------------------
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.properties
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local environment config
+*.local
+*.env
+*.env.*
+
+# JVM crash logs
+hs_err_pid*
+replay_pid*
+*.hprof
+
+# -------------------------------
+# Logs
+# -------------------------------
+logs/
+*.log
+
+# -------------------------------
+# OS Generated
+# -------------------------------
+.DS_Store
+.DS_Store?
+Thumbs.db
+ehthumbs.db
+Icon?
+._*
+.Trashes
+*.swp
+*~
+
+# -------------------------------
+# Java / Kotlin
+# -------------------------------
+out/
+bin/
+target/
+
+# Annotation processing
+.cache/
+generated/
+
+# -------------------------------
+# Archives
+# -------------------------------
+*.jar
+*.war
+*.ear
+*.zip
+*.gz
+*.tar
+*.7z
+
+# -------------------------------
+# Build Tools
+# -------------------------------
+# Maven (if ever used by mistake)
+.settings/
+.mvn/
+
+# -------------------------------
+# Testing
+# -------------------------------
+test-output/
+reports/
+junit-report.xml
+coverage/
+*.lcov
+
+# -------------------------------
+# Platform-specific
+# -------------------------------
+# Ignore runtime-config files for Spigot/Paper/Bungee/etc
+plugins/
+server.properties
+bukkit.yml
+spigot.yml
+paper.yml
+cache/
+crash-reports/
+
+# -------------------------------
+# IntelliJ Shared Indexes (optional but recommended)
+# -------------------------------
+.idea/index/
+
+# -------------------------------
+# Local / Developer-Specific Ignores
+# -------------------------------
+/molecule-test-platform/
