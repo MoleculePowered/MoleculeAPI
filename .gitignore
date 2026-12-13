@@ -121,4 +121,12 @@ crash-reports/
 # -------------------------------
 # Local / Developer-Specific Ignores
 # -------------------------------
-/molecule-test-platform/
+test-app/
+
+# -------------------------------
+# Not needed by JitPack
+# -------------------------------
+# Windows Gradle wrapper (JitPack builds on Linux and uses `gradlew`)
+gradlew.bat
+# IDE assistant config
+.junie/

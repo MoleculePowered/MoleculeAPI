@@ -1,0 +1,58 @@
+plugins {
+    id 'com.github.johnrengelman.shadow'
+}
+
+// Essentials Bundle (Molecule Essentials)
+// Provides only the essentials (common + internal)
+dependencies {
+    implementation project(':molecule-common')
+    implementation project(':molecule-internal')
+}
+
+shadowJar {
+    archiveBaseName.set('molecule-essentials')
+    archiveClassifier.set('') 
+    
+    // Include only our own project code to minimize size
+    // Transitive external dependencies like SnakeYAML, Gson, and ClassGraph 
+    // are included in the POM and will be pulled by the developer's build tool.
+    dependencies {
+        include(project(':molecule-common'))
+        include(project(':molecule-internal'))
+    }
+
+    mergeServiceFiles()
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            artifactId = 'molecule-essentials'
+            
+            // Using shadow jar as the main artifact
+            artifact shadowJar
+            artifact sourcesJar
+            artifact javadocJar
+            
+            pom.withXml {
+                def dependenciesNode = asNode().appendNode('dependencies')
+                
+                def addDep = { groupId, artifactId, version, scope ->
+                    def dependencyNode = dependenciesNode.appendNode('dependency')
+                    dependencyNode.appendNode('groupId', groupId)
+                    dependencyNode.appendNode('artifactId', artifactId)
+                    dependencyNode.appendNode('version', version)
+                    dependencyNode.appendNode('scope', scope)
+                }
+
+                addDep('org.jetbrains', 'annotations', '24.1.0', 'compile')
+                addDep('org.yaml', 'snakeyaml', '2.2', 'compile')
+                addDep('com.google.code.gson', 'gson', '2.10.1', 'compile')
+                addDep('io.github.classgraph', 'classgraph', '4.8.179', 'compile')
+            }
+        }
+    }
+}
+
+jar.enabled = false
+assemble.dependsOn shadowJar

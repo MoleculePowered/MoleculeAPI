@@ -1,0 +1,19 @@
+// settings.gradle
+rootProject.name = 'MoleculeAPI'
+
+// The API (Contracts)
+include 'molecule-common'
+
+// The Implementation (Engine)
+include 'molecule-internal'
+
+// Bundle Modules
+include 'build-essentials' // Essentials Bundle
+include 'build-api'        // Full Stack Bundle
+
+// Platform Modules
+include 'platform-java'   // Generic Java Implementation
+include 'platform-spigot' // Spigot Implementation
+
+// Test Application (Excluded from publishing)
+include 'test-app'

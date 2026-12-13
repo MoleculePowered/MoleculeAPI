@@ -1,0 +1,75 @@
+plugins {
+    id 'com.github.johnrengelman.shadow' version '8.1.1' apply false
+    id 'maven-publish'
+}
+
+allprojects {
+    group = 'com.moleculepowered'
+    version = '1.0.0-SNAPSHOT'
+
+    repositories {
+        mavenCentral()
+        maven { url = 'https://oss.sonatype.org/content/repositories/snapshots' }
+    }
+}
+
+subprojects {
+    apply plugin: 'java-library'
+
+    java {
+        toolchain { languageVersion = JavaLanguageVersion.of(11) }
+        withSourcesJar()
+        withJavadocJar()
+    }
+
+    dependencies {
+        api 'org.jetbrains:annotations:24.1.0'
+
+        // Google AutoService for automatic SPI generation
+        compileOnly 'com.google.auto.service:auto-service:1.1.1'
+        annotationProcessor 'com.google.auto.service:auto-service:1.1.1'
+
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.11.0'
+        testImplementation 'org.mockito:mockito-core:5.12.0'
+        testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.11.0'
+    }
+
+    test { useJUnitPlatform() }
+}
+
+configure(subprojects.findAll { it.name.startsWith('build-') || it.name.startsWith('platform-') }) {
+    apply plugin: 'maven-publish'
+
+    publishing {
+        publications {
+            mavenJava(MavenPublication) {
+                if (project.name.startsWith('build-')) {
+                    // Handled in subprojects
+                } else if (project.name.startsWith('platform-')) {
+                    from components.java
+
+                    pom.withXml {
+                        def dependenciesNode = asNode().get('dependencies')[0] ?: asNode().appendNode('dependencies')
+
+                        // Remove project-based dependencies that are already bundled in essentials
+                        def toRemove = []
+                        dependenciesNode.each { node ->
+                            def artifactId = node.get('artifactId')[0]?.text()
+                            if (artifactId == 'molecule-common' || artifactId == 'molecule-internal') {
+                                toRemove.add(node)
+                            }
+                        }
+                        toRemove.each { dependenciesNode.remove(it) }
+
+                        // Add essentials as a dependency
+                        def dependencyNode = dependenciesNode.appendNode('dependency')
+                        dependencyNode.appendNode('groupId', project.group)
+                        dependencyNode.appendNode('artifactId', 'molecule-essentials')
+                        dependencyNode.appendNode('version', project.version)
+                        dependencyNode.appendNode('scope', 'compile')
+                    }
+                }
+            }
+        }
+    }
+}

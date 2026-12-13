@@ -1,0 +1,9 @@
+dependencies {
+    api project(':molecule-common')
+
+    // AutoService for SPI registration
+    compileOnly 'com.google.auto.service:auto-service-annotations:1.1.1'
+    annotationProcessor 'com.google.auto.service:auto-service:1.1.1'
+
+    testImplementation 'com.h2database:h2:2.2.224'
+}

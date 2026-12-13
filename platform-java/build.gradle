@@ -1,0 +1,4 @@
+dependencies {
+    api project(':molecule-common')
+    implementation project(':molecule-internal')
+}

@@ -1,0 +1,16 @@
+dependencies {
+    // Core defines the interfaces that services and platforms implement
+    api 'org.jetbrains:annotations:24.1.0'
+
+    // Implementation dependencies for default parsers (moved from molecule-localization)
+    api 'org.yaml:snakeyaml:2.2'
+    api 'com.google.code.gson:gson:2.11.0'
+    api 'io.github.classgraph:classgraph:4.8.179'
+
+    // AutoService for SPI registration
+    compileOnly 'com.google.auto.service:auto-service-annotations:1.1.1'
+    annotationProcessor 'com.google.auto.service:auto-service:1.1.1'
+
+    // Test dependencies
+    testImplementation project(':molecule-internal')
+}
